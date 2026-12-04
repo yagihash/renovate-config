@@ -24,6 +24,7 @@
   "platformAutomerge": true,
   "rangeStrategy": "pin",
   "minimumReleaseAge": "7 days",
+  "minimumReleaseAgePackageManagerSync": true,
   "internalChecksFilter": "strict",
   "prCreation": "not-pending",
   "osvVulnerabilityAlerts": true,
