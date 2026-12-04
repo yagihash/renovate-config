@@ -29,7 +29,6 @@
   "prCreation": "not-pending",
   "osvVulnerabilityAlerts": true,
   "lockFileMaintenance": {
-    "enabled": true,
     "schedule": [
       "after 8pm on friday"
     ],
@@ -71,6 +70,16 @@
         "ghcr.io/yagihash/**"
       ],
       "minimumReleaseAge": null
+    },
+    {
+      "description": "lockFileMaintenance は、minimumReleaseAgePackageManagerSync で lock file maintenance にも最小公開経過日数が強制されるパッケージマネージャー（Cargo と npm / pnpm / yarn）だけで有効にする。Poetry・mise・pdm・uv などは強制されないので対象外",
+      "matchManagers": [
+        "cargo",
+        "npm"
+      ],
+      "lockFileMaintenance": {
+        "enabled": true
+      }
     }
   ],
   "customManagers": [
