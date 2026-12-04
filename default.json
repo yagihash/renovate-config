@@ -28,6 +28,13 @@
   "internalChecksFilter": "strict",
   "prCreation": "not-pending",
   "osvVulnerabilityAlerts": true,
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": [
+      "after 8pm on friday"
+    ],
+    "automerge": true
+  },
   "packageRules": [
     {
       "description": "Never automerge major updates",
