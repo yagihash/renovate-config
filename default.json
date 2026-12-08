@@ -15,9 +15,6 @@
   "reviewers": [
     "yagihash"
   ],
-  "schedule": [
-    "* 0-8,18-23 * * *"
-  ],
   "prHourlyLimit": 0,
   "automerge": true,
   "automergeType": "pr",
@@ -29,9 +26,6 @@
   "prCreation": "not-pending",
   "osvVulnerabilityAlerts": true,
   "lockFileMaintenance": {
-    "schedule": [
-      "* 0-8,18-23 * * *"
-    ],
     "automerge": true
   },
   "packageRules": [
