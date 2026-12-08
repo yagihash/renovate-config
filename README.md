@@ -15,7 +15,3 @@ yagihash のリポジトリで共通の [Renovate](https://docs.renovatebot.com/
 
 リポジトリ固有の設定（言語ごとのパッケージのグルーピング、`ignorePaths` など）は、各リポジトリの `renovate.json` に追加で書く。
 
-## 注意
-
-- このリポジトリは public。Mend Renovate のホスト版アプリは、private リポジトリの preset を public リポジトリから参照できないため。
-- リポジトリは gh-infra で管理している（[yagihash/.github](https://github.com/yagihash/.github) の `repos/repositoryset.yaml`）。
