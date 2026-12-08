@@ -16,7 +16,7 @@
     "yagihash"
   ],
   "schedule": [
-    "* 6,18 * * *"
+    "* 0-8,18-23 * * *"
   ],
   "prHourlyLimit": 0,
   "automerge": true,
@@ -30,7 +30,7 @@
   "osvVulnerabilityAlerts": true,
   "lockFileMaintenance": {
     "schedule": [
-      "* 6,18 * * *"
+      "* 0-8,18-23 * * *"
     ],
     "automerge": true
   },
