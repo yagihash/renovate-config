@@ -90,6 +90,7 @@
   ],
   "vulnerabilityAlerts": {
     "labels": [
+      "dependencies",
       "security"
     ],
     "automerge": true,
