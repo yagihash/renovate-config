@@ -23,7 +23,7 @@
   "minimumReleaseAge": "7 days",
   "minimumReleaseAgePackageManagerSync": true,
   "internalChecksFilter": "strict",
-  "prCreation": "not-pending",
+  "prCreation": "immediate",
   "osvVulnerabilityAlerts": true,
   "lockFileMaintenance": {
     "automerge": true
@@ -57,7 +57,7 @@
       "automerge": true
     },
     {
-      "description": "yagihash 配下の依存（自分のアクション・ツール・モジュール）は、公開直後でも更新する。minimumReleaseAge と、それを待つ prCreation の対象から外す",
+      "description": "yagihash 配下の依存（自分のアクション・ツール・モジュール）は、公開直後でも更新する。minimumReleaseAge の対象から外す",
       "matchPackageNames": [
         "yagihash/**",
         "github.com/yagihash/**",
