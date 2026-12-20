@@ -25,6 +25,9 @@
   "internalChecksFilter": "strict",
   "prCreation": "immediate",
   "osvVulnerabilityAlerts": true,
+  "postUpdateOptions": [
+    "gomodTidy"
+  ],
   "lockFileMaintenance": {
     "automerge": true
   },
