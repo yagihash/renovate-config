@@ -128,12 +128,14 @@
   "customManagers": [
     {
       "customType": "regex",
-      "description": "Tool versions installed by a script or a run step, marked with a `# renovate: datasource=... depName=...` comment above `name=vX.Y.Z` (octocov and gh-actions-lock in the jobs of ci.yml, for example)",
+      "description": "Tool versions installed by a script, a run step or an action input, marked with a `# renovate: datasource=... depName=...` comment above `name=vX.Y.Z` (a shell variable) or `name: vX.Y.Z` (a YAML key). Looked for in the workflows, action.yml and the shell scripts under scripts/",
       "managerFilePatterns": [
-        "/^\\.github\\/workflows\\/ci\\.yml$/"
+        "/^\\.github\\/workflows\\/[^/]+\\.ya?ml$/",
+        "/(^|\\/)action\\.ya?ml$/",
+        "/^scripts\\/.+\\.sh$/"
       ],
       "matchStrings": [
-        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\n\\s*\\w+=(?<currentValue>\\S+)"
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\n\\s*\\w+[=:]\\s*(?<currentValue>\\S+)"
       ]
     }
   ],
