@@ -25,6 +25,7 @@
   "internalChecksFilter": "strict",
   "prCreation": "immediate",
   "osvVulnerabilityAlerts": true,
+  "configMigration": true,
   "postUpdateOptions": [
     "gomodTidy",
     "gomodUpdateImportPaths"
