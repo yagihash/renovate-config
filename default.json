@@ -26,7 +26,8 @@
   "prCreation": "immediate",
   "osvVulnerabilityAlerts": true,
   "postUpdateOptions": [
-    "gomodTidy"
+    "gomodTidy",
+    "gomodUpdateImportPaths"
   ],
   "lockFileMaintenance": {
     "automerge": true
