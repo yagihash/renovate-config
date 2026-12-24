@@ -19,6 +19,7 @@ jobs:
       pull-requests: read
     outputs:
       workflows: ${{ steps.filter.outputs.workflows }}
+      config: ${{ steps.filter.outputs.config }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -47,6 +48,11 @@ jobs:
               - 'ghalint.yml'
               - '.github/ghalint.yaml'
               - '.github/ghalint.yml'
+            # The preset, this repository's own Renovate config and the workflow that validates them.
+            config:
+              - 'default.json'
+              - 'renovate.json'
+              - '.github/workflows/ci.yml'
 
   check-actions-security:
     needs: changes
@@ -64,11 +70,34 @@ jobs:
 
       - uses: yagihash/actions/check-actions-security@7af1ae39acf668cef89d822e34d72fa184db3344 # v0.4.0
 
+  # Validates the preset (default.json) and this repository's own config (renovate.json) with Renovate's validator: a preset that Renovate cannot
+  # read stops Renovate in every repository that extends it. The validator checks the names and the values of the options (the regular expressions
+  # too), not what they do. A preset file added to the repository has to be added to the `config` filter above and to `args` below.
+  validate-config:
+    needs: changes
+    if: needs.changes.outputs.config == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # --strict: a config that Renovate would have to migrate is an error too.
+      # --no-global: default.json is read as a repository config (a preset holds the same options), not as the config of a self-hosted Renovate.
+      - name: Validate the Renovate config
+        uses: docker://ghcr.io/renovatebot/renovate:45.40.1@sha256:bac656e40a390af0a5d4f815989fba85cc08c15290f1f20b2430a0993871cb85
+        with:
+          args: renovate-config-validator --strict --no-global default.json renovate.json
+
   # The one check that a ruleset requires. Every job above is in `needs`: it fails when one of them failed or was cancelled, and passes
-  # when they passed or were skipped (no workflow changed). A job added above has to be added here.
+  # when they passed or were skipped (nothing that they check changed). A job added above has to be added here.
   ci-ok:
     if: always()
-    needs: [changes, check-actions-security]
+    needs: [changes, check-actions-security, validate-config]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions: {}
@@ -77,4 +106,4 @@ jobs:
         with:
           needs: ${{ toJSON(needs) }}
           filter-job: changes
-          filter-outputs: workflows
+          filter-outputs: workflows config
