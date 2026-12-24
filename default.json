@@ -31,7 +31,23 @@
     "gomodUpdateImportPaths"
   ],
   "lockFileMaintenance": {
-    "automerge": true
+    "description": "Turned on below, for the npm and cargo managers only. Renovate decides whether to run lock file maintenance before it applies packageRules, so a packageRule cannot turn it on. Any time on Monday, so that a run of the Mend app falls inside the schedule",
+    "automerge": true,
+    "schedule": [
+      "* * * * 1"
+    ]
+  },
+  "npm": {
+    "description": "npm, pnpm and Yarn check the minimum release age themselves when they write the lock file again (minimumReleaseAgePackageManagerSync), so lock file maintenance is on",
+    "lockFileMaintenance": {
+      "enabled": true
+    }
+  },
+  "cargo": {
+    "description": "Cargo checks the minimum release age itself when it writes the lock file again (minimumReleaseAgePackageManagerSync, Rust 1.100 or later), so lock file maintenance is on",
+    "lockFileMaintenance": {
+      "enabled": true
+    }
   },
   "packageRules": [
     {
@@ -69,16 +85,6 @@
         "ghcr.io/yagihash/**"
       ],
       "minimumReleaseAge": null
-    },
-    {
-      "description": "lockFileMaintenance は、minimumReleaseAgePackageManagerSync で lock file maintenance にも最小公開経過日数が強制されるパッケージマネージャー（Cargo と npm / pnpm / yarn）だけで有効にする。Poetry・mise・pdm・uv などは強制されないので対象外",
-      "matchManagers": [
-        "cargo",
-        "npm"
-      ],
-      "lockFileMaintenance": {
-        "enabled": true
-      }
     },
     {
       "description": "Group Google Cloud SDK updates together",
