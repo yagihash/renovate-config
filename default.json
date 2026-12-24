@@ -167,11 +167,11 @@
     }
   ],
   "vulnerabilityAlerts": {
+    "description": "Security fixes skip the wait of minimumReleaseAge. They are automerged like any other update: a major one, or a 0.x minor one from npm, crates.io or pub.dev, waits for a review",
     "labels": [
       "dependencies",
       "security"
     ],
-    "automerge": true,
     "minimumReleaseAge": null,
     "schedule": [
       "at any time"
