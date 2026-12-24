@@ -58,6 +58,19 @@
       "automerge": false
     },
     {
+      "description": "Never automerge minor updates of 0.x versions from npm, crates.io and pub.dev: there, a 0.x minor may break like a major",
+      "matchDatasources": [
+        "npm",
+        "crate",
+        "dart"
+      ],
+      "matchCurrentVersion": "/^0\\./",
+      "matchUpdateTypes": [
+        "minor"
+      ],
+      "automerge": false
+    },
+    {
       "description": "Pin GitHub Actions to commit SHA for security",
       "matchManagers": [
         "github-actions"
