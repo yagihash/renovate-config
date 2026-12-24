@@ -95,6 +95,7 @@
       "matchPackageNames": [
         "yagihash/**",
         "github.com/yagihash/**",
+        "https://github.com/yagihash/**",
         "ghcr.io/yagihash/**"
       ],
       "minimumReleaseAge": null
