@@ -18,7 +18,7 @@
   "prHourlyLimit": 0,
   "automerge": true,
   "automergeType": "pr",
-  "platformAutomerge": true,
+  "platformAutomerge": false,
   "rangeStrategy": "pin",
   "minimumReleaseAge": "7 days",
   "minimumReleaseAgePackageManagerSync": true,
