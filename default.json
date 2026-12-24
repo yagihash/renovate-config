@@ -3,7 +3,6 @@
   "description": "yagihash のリポジトリで共通の Renovate 設定。リポジトリ固有の設定は各リポジトリの renovate.json に書く。",
   "extends": [
     "config:recommended",
-    ":dependencyDashboard",
     ":semanticCommits",
     ":timezone(Asia/Tokyo)",
     "helpers:pinGitHubActionDigestsToSemver",
