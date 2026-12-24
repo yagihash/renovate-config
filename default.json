@@ -108,6 +108,25 @@
       "minimumReleaseAgeBehaviour": "timestamp-optional"
     },
     {
+      "description": "The go directive of go.mod is the lowest Go version the module supports, not a pin: leave it as it is written (rangeStrategy pin would rewrite `go 1.20` to the newest 1.x). A repository that wants Renovate to raise it sets rangeStrategy bump for it",
+      "matchManagers": [
+        "gomod"
+      ],
+      "matchDepTypes": [
+        "golang"
+      ],
+      "rangeStrategy": "replace"
+    },
+    {
+      "description": "engines, devEngines and peerDependencies say which versions a package accepts: keep their ranges, as the built-in :pinAllExceptPeerDependencies does",
+      "matchDepTypes": [
+        "engines",
+        "devEngines.*",
+        "peerDependencies"
+      ],
+      "rangeStrategy": "auto"
+    },
+    {
       "description": "Group Google Cloud SDK updates together",
       "groupName": "Google Cloud SDK",
       "matchUpdateTypes": [
