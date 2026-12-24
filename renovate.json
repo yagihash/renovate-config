@@ -2,5 +2,18 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "github>yagihash/renovate-config"
+  ],
+  "packageRules": [
+    {
+      "description": "The Renovate image that CI validates the preset with (.github/workflows/ci.yml). Renovate releases several times a day, and a pull request that changes that often is never merged, so only a new major is proposed: that is when options are removed or renamed. When the preset needs an option that this version does not know, raise the image by hand",
+      "matchPackageNames": [
+        "ghcr.io/renovatebot/renovate"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "enabled": false
+    }
   ]
 }

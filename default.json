@@ -3,7 +3,6 @@
   "description": "yagihash のリポジトリで共通の Renovate 設定。リポジトリ固有の設定は各リポジトリの renovate.json に書く。",
   "extends": [
     "config:recommended",
-    ":dependencyDashboard",
     ":semanticCommits",
     ":timezone(Asia/Tokyo)",
     "helpers:pinGitHubActionDigestsToSemver",
@@ -18,7 +17,7 @@
   "prHourlyLimit": 0,
   "automerge": true,
   "automergeType": "pr",
-  "platformAutomerge": true,
+  "platformAutomerge": false,
   "rangeStrategy": "pin",
   "minimumReleaseAge": "7 days",
   "minimumReleaseAgePackageManagerSync": true,
@@ -31,13 +30,42 @@
     "gomodUpdateImportPaths"
   ],
   "lockFileMaintenance": {
-    "automerge": true
+    "description": "Turned on below, for the npm and cargo managers only. Renovate decides whether to run lock file maintenance before it applies packageRules, so a packageRule cannot turn it on. Any time on Monday, so that a run of the Mend app falls inside the schedule",
+    "automerge": true,
+    "schedule": [
+      "* * * * 1"
+    ]
+  },
+  "npm": {
+    "description": "npm, pnpm and Yarn check the minimum release age themselves when they write the lock file again (minimumReleaseAgePackageManagerSync), so lock file maintenance is on",
+    "lockFileMaintenance": {
+      "enabled": true
+    }
+  },
+  "cargo": {
+    "description": "Cargo checks the minimum release age itself when it writes the lock file again (minimumReleaseAgePackageManagerSync, Rust 1.100 or later), so lock file maintenance is on",
+    "lockFileMaintenance": {
+      "enabled": true
+    }
   },
   "packageRules": [
     {
       "description": "Never automerge major updates",
       "matchUpdateTypes": [
         "major"
+      ],
+      "automerge": false
+    },
+    {
+      "description": "Never automerge minor updates of 0.x versions from npm, crates.io and pub.dev: there, a 0.x minor may break like a major",
+      "matchDatasources": [
+        "npm",
+        "crate",
+        "dart"
+      ],
+      "matchCurrentVersion": "/^0\\./",
+      "matchUpdateTypes": [
+        "minor"
       ],
       "automerge": false
     },
@@ -66,19 +94,37 @@
       "matchPackageNames": [
         "yagihash/**",
         "github.com/yagihash/**",
+        "https://github.com/yagihash/**",
         "ghcr.io/yagihash/**"
       ],
       "minimumReleaseAge": null
     },
     {
-      "description": "lockFileMaintenance は、minimumReleaseAgePackageManagerSync で lock file maintenance にも最小公開経過日数が強制されるパッケージマネージャー（Cargo と npm / pnpm / yarn）だけで有効にする。Poetry・mise・pdm・uv などは強制されないので対象外",
-      "matchManagers": [
-        "cargo",
-        "npm"
+      "description": "Images outside Docker Hub (ghcr.io, gcr.io, ...) and the Dart SDK have no release timestamp, so they would wait for minimumReleaseAge forever: update them without the wait. A release that has a timestamp still waits",
+      "matchDatasources": [
+        "docker",
+        "dart-version"
       ],
-      "lockFileMaintenance": {
-        "enabled": true
-      }
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
+    },
+    {
+      "description": "The go directive of go.mod is the lowest Go version the module supports, not a pin: leave it as it is written (rangeStrategy pin would rewrite `go 1.20` to the newest 1.x). A repository that wants Renovate to raise it sets rangeStrategy bump for it",
+      "matchManagers": [
+        "gomod"
+      ],
+      "matchDepTypes": [
+        "golang"
+      ],
+      "rangeStrategy": "replace"
+    },
+    {
+      "description": "engines, devEngines and peerDependencies say which versions a package accepts: keep their ranges, as the built-in :pinAllExceptPeerDependencies does",
+      "matchDepTypes": [
+        "engines",
+        "devEngines.*",
+        "peerDependencies"
+      ],
+      "rangeStrategy": "auto"
     },
     {
       "description": "Group Google Cloud SDK updates together",
@@ -128,23 +174,23 @@
   "customManagers": [
     {
       "customType": "regex",
-      "description": "Tool versions installed by a script, a run step or an action input, marked with a `# renovate: datasource=... depName=...` comment above `name=vX.Y.Z` (a shell variable) or `name: vX.Y.Z` (a YAML key). Looked for in the workflows, action.yml and the shell scripts under scripts/",
+      "description": "Tool versions installed by a script, a run step or an action input, marked with a comment line `# renovate: datasource=... depName=...` (then, if needed and in this order, `packageName=...`, `versioning=...`, `extractVersion=...`) directly above `name=vX.Y.Z` (a shell variable, also after export, readonly or local) or `name: vX.Y.Z` (a YAML key). The value may be in quotes. The comment has to be a line of its own: one at the end of a line is not read. Looked for in the workflows, action.yml and the shell scripts under scripts/",
       "managerFilePatterns": [
         "/^\\.github\\/workflows\\/[^/]+\\.ya?ml$/",
         "/(^|\\/)action\\.ya?ml$/",
         "/^scripts\\/.+\\.sh$/"
       ],
       "matchStrings": [
-        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\n\\s*\\w+[=:]\\s*(?<currentValue>\\S+)"
+        "(?:^|\\n)[ \\t]*# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)(?: packageName=(?<packageName>\\S+))?(?: versioning=(?<versioning>\\S+))?(?: extractVersion=(?<extractVersion>\\S+))?[ \\t]*\\n[ \\t]*(?:export[ \\t]+|readonly[ \\t]+|local[ \\t]+)?[\\w.-]+[ \\t]*[=:][ \\t]*[\"']?(?<currentValue>[^\\s\"';]+)"
       ]
     }
   ],
   "vulnerabilityAlerts": {
+    "description": "Security fixes skip the wait of minimumReleaseAge. They are automerged like any other update: a major one, or a 0.x minor one from npm, crates.io or pub.dev, waits for a review",
     "labels": [
       "dependencies",
       "security"
     ],
-    "automerge": true,
     "minimumReleaseAge": null,
     "schedule": [
       "at any time"
