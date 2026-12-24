@@ -174,14 +174,14 @@
   "customManagers": [
     {
       "customType": "regex",
-      "description": "Tool versions installed by a script, a run step or an action input, marked with a `# renovate: datasource=... depName=...` comment above `name=vX.Y.Z` (a shell variable) or `name: vX.Y.Z` (a YAML key). Looked for in the workflows, action.yml and the shell scripts under scripts/",
+      "description": "Tool versions installed by a script, a run step or an action input, marked with a comment line `# renovate: datasource=... depName=...` (then, if needed and in this order, `packageName=...`, `versioning=...`, `extractVersion=...`) directly above `name=vX.Y.Z` (a shell variable, also after export, readonly or local) or `name: vX.Y.Z` (a YAML key). The value may be in quotes. The comment has to be a line of its own: one at the end of a line is not read. Looked for in the workflows, action.yml and the shell scripts under scripts/",
       "managerFilePatterns": [
         "/^\\.github\\/workflows\\/[^/]+\\.ya?ml$/",
         "/(^|\\/)action\\.ya?ml$/",
         "/^scripts\\/.+\\.sh$/"
       ],
       "matchStrings": [
-        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\n\\s*\\w+[=:]\\s*(?<currentValue>\\S+)"
+        "(?:^|\\n)[ \\t]*# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)(?: packageName=(?<packageName>\\S+))?(?: versioning=(?<versioning>\\S+))?(?: extractVersion=(?<extractVersion>\\S+))?[ \\t]*\\n[ \\t]*(?:export[ \\t]+|readonly[ \\t]+|local[ \\t]+)?[\\w.-]+[ \\t]*[=:][ \\t]*[\"']?(?<currentValue>[^\\s\"';]+)"
       ]
     }
   ],
