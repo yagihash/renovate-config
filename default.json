@@ -87,6 +87,14 @@
       "minimumReleaseAge": null
     },
     {
+      "description": "Images outside Docker Hub (ghcr.io, gcr.io, ...) and the Dart SDK have no release timestamp, so they would wait for minimumReleaseAge forever: update them without the wait. A release that has a timestamp still waits",
+      "matchDatasources": [
+        "docker",
+        "dart-version"
+      ],
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
+    },
+    {
       "description": "Group Google Cloud SDK updates together",
       "groupName": "Google Cloud SDK",
       "matchUpdateTypes": [
